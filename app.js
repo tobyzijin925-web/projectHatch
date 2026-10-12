@@ -240,7 +240,7 @@ Object.assign(window.SkillNestApp, (() => {
       }
       : null;
 
-    document.getElementById("app").innerHTML = `<div class="app-shell">${C.nav(route, isLoggedIn(), account)}${bannerMarkupFor(route)}<div class="page-enter">${page}</div>${C.footer(isLoggedIn(), account)}</div>`;
+    document.getElementById("app").innerHTML = `<div class="app-shell">${C.nav(route, isLoggedIn(), account)}${bannerMarkupFor(route)}<div>${page}</div>${C.footer(isLoggedIn(), account)}</div>`;
     // Pages render in English; translate the fresh tree in place before paint.
     window.HatchI18n?.apply(document.getElementById("app"));
     if (menuWasOpen) {
@@ -251,7 +251,6 @@ Object.assign(window.SkillNestApp, (() => {
       }
     }
     requestAnimationFrame(() => {
-      document.querySelectorAll(".reveal, .page-enter").forEach((el) => el.classList.add("visible"));
       syncMissionCardStates();
       renderFilePreviews();
       scrollAssistantToLatest();

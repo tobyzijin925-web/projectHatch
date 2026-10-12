@@ -175,7 +175,7 @@ Object.assign(window.SkillNestComponents, (() => {
     return `
       <section class="hero">
         <div class="hero-inner">
-          <div class="hero-copy reveal">
+          <div class="hero-copy">
             <h1>What do you need help with?</h1>
             <button class="hero-typewriter" type="button" aria-label="Focus the project description box" onclick="document.getElementById('taskPrompt')?.focus()">
               <span class="typewriter-prefix">I need help with</span>
@@ -198,7 +198,7 @@ Object.assign(window.SkillNestComponents, (() => {
       ? ""
       : `<button class="btn secondary full" type="button" onclick="SkillNestApp.setRoute('browse')">Browse Hatches</button>`;
     return `
-      <div class="task-box reveal">
+      <div class="task-box">
         <label for="taskPrompt">Project description</label>
         <textarea id="taskPrompt" rows="6" placeholder="Explain what you’re trying to accomplish, what you already have, and what a good result would look like..." oninput="SkillNestApp.updateLiveTaskPreview()">${escapeHtml(draftText)}</textarea>
         <div class="inline-error" id="taskPromptError">Describe the Hatch first, even with one short sentence.</div>
@@ -249,7 +249,7 @@ Object.assign(window.SkillNestComponents, (() => {
         </div>
         <div class="messaging-feature-grid">
           ${features.map(([icon, title, text]) => `
-            <article class="audience-card reveal">
+            <article class="audience-card">
               <div class="stage-icon" aria-hidden="true">${icon}</div>
               <h3>${title}</h3>
               <p>${text}</p>
@@ -281,7 +281,7 @@ Object.assign(window.SkillNestComponents, (() => {
             <p class="section-subtitle">Fiverr and similar platforms make you do the hard part: writing the brief, vetting strangers, and waiting. Hatch puts AI in the middle of every project, so both sides win.</p>
           </div>
         </div>
-        <div class="compare-card reveal">
+        <div class="compare-card">
           <div class="compare-row compare-head">
             <span></span>
             <span>Traditional marketplaces</span>
@@ -296,12 +296,12 @@ Object.assign(window.SkillNestComponents, (() => {
           `).join("")}
         </div>
         <div class="audience-grid">
-          <article class="audience-card reveal">
+          <article class="audience-card">
             <div class="stage-icon" aria-hidden="true">🎓</div>
             <h3>For students &amp; freelancers</h3>
             <p>Your AI skills are worth more than $5 gigs. With AI handling the busywork, you deliver more projects, faster — and build verified results that let you level up and charge what the outcome is worth.</p>
           </article>
-          <article class="audience-card reveal">
+          <article class="audience-card">
             <div class="stage-icon" aria-hidden="true">🏪</div>
             <h3>For small businesses</h3>
             <p>No more guessing what to write in a job post. Describe your problem in plain words, and AI shapes it into a brief a verified Operator can act on immediately — real help, faster than any gig site.</p>
@@ -328,7 +328,7 @@ Object.assign(window.SkillNestComponents, (() => {
         </div>
         <div class="lifecycle-timeline">
           ${stages.map(([stage, icon, title, text]) => `
-            <article class="lifecycle-step reveal">
+            <article class="lifecycle-step">
               <span class="stage-label">${stage}</span>
               <div class="stage-icon" aria-hidden="true">${icon}</div>
               <h3>${title}</h3>
@@ -351,7 +351,7 @@ Object.assign(window.SkillNestComponents, (() => {
         </div>
         <div class="hatched-grid">
           ${hatchedWork.map((item) => `
-            <article class="hatched-card reveal">
+            <article class="hatched-card">
               <div class="card-top">
                 ${statusBadge(item.status)}
                 ${tag(item.category)}
