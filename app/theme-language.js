@@ -37,7 +37,7 @@ Object.assign(window.SkillNestApp, (() => {
       el.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
     });
     document.querySelectorAll(".brand-logo").forEach((img) => {
-      img.src = `assets/hatchlogo${isDark ? "-dark" : ""}.png?v=2`;
+      img.src = `assets/hatchlogo${isDark ? "-dark" : ""}-nav.png`;
     });
   }
 

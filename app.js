@@ -160,6 +160,10 @@ Object.assign(window.SkillNestApp, (() => {
     if (reply && typeof reply.scrollIntoView === "function") reply.scrollIntoView({ block: "nearest" });
   }
 
+  // Route the page was last rendered for, so a route change can start the
+  // new page at the top instead of at the previous page's scroll position.
+  let lastRenderedRoute = null;
+
   function render() {
     const route = currentRoute();
     const account = getAccount();
@@ -241,6 +245,10 @@ Object.assign(window.SkillNestApp, (() => {
       : null;
 
     document.getElementById("app").innerHTML = `<div class="app-shell">${C.nav(route, isLoggedIn(), account)}${bannerMarkupFor(route)}<div>${page}</div>${C.footer(isLoggedIn(), account)}</div>`;
+    // "instant" overrides the stylesheet's smooth scrolling: a new page should
+    // simply start at the top, not glide there.
+    if (lastRenderedRoute !== null && lastRenderedRoute !== route) window.scrollTo({ top: 0, behavior: "instant" });
+    lastRenderedRoute = route;
     // Pages render in English; translate the fresh tree in place before paint.
     window.HatchI18n?.apply(document.getElementById("app"));
     if (menuWasOpen) {

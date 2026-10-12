@@ -350,11 +350,12 @@ a {
   font-weight: 800;
 }
 
+/* hatchlogo-nav.png is the logo cropped to its own bounds, so the box is the
+   logo: no transparent padding inflating the bar's height. */
 .brand-logo {
   display: block;
-  width: 320px;
-  height: 108px;
-  object-fit: contain;
+  width: auto;
+  height: 34px;
 }
 
 .nav-links,
@@ -5518,7 +5519,18 @@ html.dark-mode .btn.secondary:hover {
 @media (max-width: 960px) {
   .nav {
     flex-wrap: wrap;
-    padding: 12px 0;
+    row-gap: 4px;
+    min-height: 0;
+    padding: 10px 0 4px;
+  }
+
+  /* The link row scrolls sideways on narrow screens; fade its right edge so
+     it's clear there's more, and pad the end so the last link can scroll
+     clear of the fade. */
+  .nav-links {
+    padding-right: 28px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
   }
 
   .browse-layout {

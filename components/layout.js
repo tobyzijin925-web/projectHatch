@@ -138,7 +138,7 @@ Object.assign(window.SkillNestComponents, (() => {
         <nav class="nav" aria-label="Primary navigation">
           <div class="nav-left">
             <a class="brand" href="#home" aria-label="Hatch home">
-              <img class="brand-logo" src="${document.documentElement.classList.contains("dark-mode") ? "assets/hatchlogo-dark.png" : "assets/hatchlogo.png"}?v=2" alt="Hatch logo" />
+              <img class="brand-logo" src="${document.documentElement.classList.contains("dark-mode") ? "assets/hatchlogo-dark-nav.png" : "assets/hatchlogo-nav.png"}" alt="Hatch logo" />
             </a>
             <div class="nav-primary">
               ${browseNavDropdown(active)}
