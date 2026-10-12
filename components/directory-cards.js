@@ -524,7 +524,6 @@ Object.assign(window.SkillNestComponents, (() => {
       <section class="section recent-verified-section">
         <div class="section-head compact-head">
           <div>
-            <div class="section-label">Recently completed</div>
             <h2>Verified Results</h2>
           </div>
           <a class="btn secondary small" href="#verified-work">View all</a>

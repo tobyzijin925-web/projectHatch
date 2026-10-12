@@ -230,35 +230,33 @@ Object.assign(window.SkillNestComponents, (() => {
     `;
   }
 
-  // Right under the hero, so a first-time visitor sees messaging is a real,
-  // built-in feature — not just a small icon that appears after logging in.
+  // Last on the homepage: messaging matters once someone is weighing Hatch,
+  // but it isn't what sets Hatch apart, so it follows the how/why sections.
   function messagingFeatureSection() {
     const features = [
-      ["💬", "Direct threads", "Message any Operator before or during a Hatch — no gig-site inbox, no waiting on a bid."],
-      ["📎", "Tied to the work", "Tag a thread to its Hatch so context and files stay attached to the project instead of scattered across email."],
-      ["🔔", "Nothing missed", "Unread counts, automatic updates, and archiving keep active conversations easy to find."],
+      ["Direct threads", "Message any Operator before or during a Hatch. No gig-site inbox, no waiting on a bid."],
+      ["Tied to the work", "Tag a thread to its Hatch so context and files stay attached to the project instead of scattered across email."],
+      ["Nothing missed", "Unread counts, automatic updates, and archiving keep active conversations easy to find."],
     ];
     return `
       <section class="section messaging-section">
-        <div class="section-head centered-head">
-          <div>
-            <div class="section-label">Messaging</div>
-            <h2>Talk directly. No middleman.</h2>
-            <p class="section-kicker">Clients and Operators message each other straight through Hatch — ask a question, share a file, or check on progress, without leaving the platform.</p>
+        <div class="messaging-layout">
+          <div class="messaging-intro">
+            <h2>Message Operators directly</h2>
+            <p class="section-kicker">Clients and Operators talk inside Hatch. Ask a question, share a file, or check on progress without leaving the platform.</p>
+            <div class="messaging-actions">
+              <button class="btn primary" type="button" onclick="SkillNestApp.setRoute('operators')">Browse Operators</button>
+              <button class="btn secondary" type="button" onclick="SkillNestApp.setRoute('messages')">Open Messages</button>
+            </div>
           </div>
-        </div>
-        <div class="messaging-feature-grid">
-          ${features.map(([icon, title, text]) => `
-            <article class="audience-card">
-              <div class="stage-icon" aria-hidden="true">${icon}</div>
-              <h3>${title}</h3>
-              <p>${text}</p>
-            </article>
-          `).join("")}
-        </div>
-        <div class="messaging-actions">
-          <button class="btn primary" type="button" onclick="SkillNestApp.setRoute('operators')">Browse Operators</button>
-          <button class="btn secondary" type="button" onclick="SkillNestApp.setRoute('messages')">Open Messages</button>
+          <dl class="messaging-points">
+            ${features.map(([title, text]) => `
+              <div>
+                <dt>${title}</dt>
+                <dd>${text}</dd>
+              </div>
+            `).join("")}
+          </dl>
         </div>
       </section>
     `;
@@ -266,7 +264,7 @@ Object.assign(window.SkillNestComponents, (() => {
 
   function whyHatchSection() {
     const rows = [
-      ["Describing the work", "Write the perfect brief yourself, or get ignored", "Just talk naturally — AI turns it into a complete brief"],
+      ["Describing the work", "Write the perfect brief yourself, or get ignored", "Describe it in your own words and AI turns it into a complete brief"],
       ["Finding the right person", "Scroll hundreds of near-identical gigs and reviews", "Matched to a verified Operator who fits the project"],
       ["Speed", "Days of back-and-forth before work even starts", "AI-assisted scoping means work starts in hours, not days"],
       ["Pricing", "Race-to-the-bottom bidding on hourly rates", "Fair prices tied to outcomes and verified results"],
@@ -274,11 +272,10 @@ Object.assign(window.SkillNestComponents, (() => {
 
     return `
       <section class="section why-section">
-        <div class="section-head centered-head">
+        <div class="section-head">
           <div>
-            <div class="section-label">Why Hatch</div>
-            <h2>Not another gig marketplace.</h2>
-            <p class="section-subtitle">Fiverr and similar platforms make you do the hard part: writing the brief, vetting strangers, and waiting. Hatch puts AI in the middle of every project, so both sides win.</p>
+            <h2>How Hatch differs from gig marketplaces</h2>
+            <p class="section-subtitle">On Fiverr and similar sites you write the brief, vet strangers, and wait. On Hatch, AI writes the brief with you and a verified Operator takes it from there.</p>
           </div>
         </div>
         <div class="compare-card">
@@ -297,14 +294,12 @@ Object.assign(window.SkillNestComponents, (() => {
         </div>
         <div class="audience-grid">
           <article class="audience-card">
-            <div class="stage-icon" aria-hidden="true">🎓</div>
             <h3>For students &amp; freelancers</h3>
-            <p>Your AI skills are worth more than $5 gigs. With AI handling the busywork, you deliver more projects, faster — and build verified results that let you level up and charge what the outcome is worth.</p>
+            <p>Your AI skills are worth more than $5 gigs. Let AI handle the busywork, deliver more projects, and build a record of verified results that lets you level up and charge for the outcome.</p>
           </article>
           <article class="audience-card">
-            <div class="stage-icon" aria-hidden="true">🏪</div>
             <h3>For small businesses</h3>
-            <p>No more guessing what to write in a job post. Describe your problem in plain words, and AI shapes it into a brief a verified Operator can act on immediately — real help, faster than any gig site.</p>
+            <p>No more guessing what to write in a job post. Describe your problem in plain words, and AI shapes it into a brief a verified Operator can act on right away. Real help, faster than a gig site.</p>
           </article>
         </div>
       </section>
@@ -313,29 +308,28 @@ Object.assign(window.SkillNestComponents, (() => {
 
   function hatchLifecycleSection() {
     const stages = [
-      ["Stage 1", "🥚", "New Hatch", "Business owners post a real business problem they would like AI to solve."],
-      ["Stage 2", "🛠", "Incubating", "A verified Operator develops and refines the solution."],
-      ["Stage 3", "🐣", "Hatched", "The completed solution is delivered and ready for the business to use."],
+      ["🥚", "New Hatch", "A business describes a problem in plain words. Chickie turns it into a brief Operators can act on."],
+      ["🛠", "Incubating", "A verified Operator claims the brief and does the work, with messages and files kept on the Hatch."],
+      ["🐣", "Hatched", "The Operator delivers. The business reviews the result and approves it, or asks for changes."],
     ];
 
     return `
       <section class="section lifecycle-section">
-        <div class="section-head centered-head">
+        <div class="section-head">
           <div>
-            <div class="section-label">Hatch lifecycle</div>
-            <h2>Every Great Solution Starts as a Hatch</h2>
+            <h2>How a Hatch works</h2>
+            <p class="section-kicker">Every Hatch moves through three stages.</p>
           </div>
         </div>
-        <div class="lifecycle-timeline">
-          ${stages.map(([stage, icon, title, text]) => `
-            <article class="lifecycle-step">
-              <span class="stage-label">${stage}</span>
-              <div class="stage-icon" aria-hidden="true">${icon}</div>
+        <ol class="lifecycle-steps">
+          ${stages.map(([icon, title, text]) => `
+            <li class="lifecycle-step">
+              <span class="lifecycle-marker" aria-hidden="true">${icon}</span>
               <h3>${title}</h3>
               <p>${text}</p>
-            </article>
+            </li>
           `).join("")}
-        </div>
+        </ol>
       </section>
     `;
   }
@@ -345,7 +339,6 @@ Object.assign(window.SkillNestComponents, (() => {
       <section class="section hatched-section">
         <div class="section-head">
           <div>
-            <div class="section-label">Hatched Work</div>
             <h2>Recently Hatched</h2>
           </div>
         </div>

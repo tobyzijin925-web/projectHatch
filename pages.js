@@ -16,11 +16,11 @@ window.SkillNestPages = (() => {
     return `
       <main>
         ${C.hero(draftText, files)}
-        ${C.messagingFeatureSection()}
+        ${C.hatchLifecycleSection()}
         ${C.whyHatchSection()}
         ${C.recentVerifiedWorkSection()}
-        ${C.hatchLifecycleSection()}
         ${C.recentlyHatchedSection()}
+        ${C.messagingFeatureSection()}
       </main>
     `;
   }
@@ -79,7 +79,6 @@ window.SkillNestPages = (() => {
       <main class="section page">
         <div class="hatch-review-layout">
           <div class="form-copy hatch-review-head">
-            <span class="section-label">Final review</span>
             <h1>Review your Hatch.</h1>
             <p>This is exactly what Operators will see. Check it once, then post it so they can take the work.</p>
           </div>
@@ -167,7 +166,6 @@ window.SkillNestPages = (() => {
           ${browseNotice ? `<div class="success-message show profile-notice">${C.escapeHtml(browseNotice)}</div>` : ""}
           <div class="section-head compact-head">
             <div>
-              <div class="section-label">Browse Hatches</div>
               <h2>Hatches</h2>
               <p class="section-kicker">Find open, incubating, and recently hatched work.</p>
             </div>
@@ -251,7 +249,6 @@ window.SkillNestPages = (() => {
         <section class="section page" id="operators">
           <div class="section-head compact-head">
             <div>
-              <div class="section-label">Find Operators</div>
               <h2>Operators</h2>
               <p class="section-kicker">Browse verified Operators and message the right one directly.</p>
             </div>
@@ -320,7 +317,6 @@ window.SkillNestPages = (() => {
         <section class="section page" id="clients">
           <div class="section-head compact-head">
             <div>
-              <div class="section-label">Browse Clients</div>
               <h2>Clients</h2>
               <p class="section-kicker">Browse the businesses posting Hatches and message the right one directly.</p>
             </div>
@@ -384,7 +380,6 @@ window.SkillNestPages = (() => {
     return `
       <main>
         <section class="section page page-intro verified-work-intro">
-          <div class="section-label">Verified Results</div>
           <h1>Completed Hatches, verified delivery.</h1>
           <p class="section-kicker">A simple record of finished work, who completed it, what was delivered, and how the task performed.</p>
         </section>
@@ -402,7 +397,6 @@ window.SkillNestPages = (() => {
       <main class="section page auth-page">
         <div class="auth-layout">
           <div class="form-copy">
-            <div class="section-label">Log in</div>
             <h1>Log in to Hatch.</h1>
             <p>Use your username or email to continue to your Hatch dashboard.</p>
           </div>
@@ -478,7 +472,6 @@ window.SkillNestPages = (() => {
       <main class="section page auth-page">
         <div class="auth-layout">
           <div class="form-copy">
-            <div class="section-label">Create account</div>
             <h1>Set up your Hatch account.</h1>
             <p>Clients post Hatches. Operators hatch them.</p>
           </div>
@@ -518,7 +511,6 @@ window.SkillNestPages = (() => {
       <main class="section page">
         <div class="create-hatch-layout">
           <div class="form-copy create-hatch-head">
-            <div class="section-label">New Hatch</div>
             <h1>Start a Hatch.</h1>
             <p>Describe what you need in your own words. Chickie will organize it into a clear brief and walk you to a postable Hatch.</p>
             ${account?.email ? `
@@ -667,7 +659,6 @@ window.SkillNestPages = (() => {
       <main class="section page">
         <div class="form-layout">
           <div class="form-copy">
-            <div class="section-label">Become an Operator</div>
             <h1>Join as an Operator and start building.</h1>
             <p>Set up the account you’ll hatch under — that’s it. You’re an Operator the moment you join.</p>
             <div class="operator-info">
@@ -752,7 +743,6 @@ window.SkillNestPages = (() => {
           <div class="profile-hero-id">
             ${C.userAvatar(account, "avatar-xl")}
             <div>
-              <div class="section-label">Profile</div>
               <h1>${C.escapeHtml(account.name || account.username || "Your profile")}</h1>
               <p>${C.escapeHtml(account.email || "")}</p>
             </div>
@@ -1141,7 +1131,6 @@ window.SkillNestPages = (() => {
         ${notice ? `<div class="success-message show profile-notice">${C.escapeHtml(notice)}</div>` : ""}
         <div class="settings-layout">
           <div class="form-copy">
-            <div class="section-label">Manage account</div>
             <h1>Account settings.</h1>
             <p>Update how you appear across Hatch — your profile picture and display name.</p>
           </div>
@@ -1185,7 +1174,6 @@ window.SkillNestPages = (() => {
     return `
       <main>
         <section class="section page page-intro">
-          <div class="section-label">How it works</div>
           <h1>Post a Hatch. Incubate the work. Receive the Hatched solution.</h1>
         </section>
       </main>
@@ -1223,7 +1211,6 @@ window.SkillNestPages = (() => {
     return `
       <main>
         <section class="section page trust-page">
-          <div class="section-label">About</div>
           <h1>About Hatch.</h1>
           <p class="section-kicker about-intro">Hatch pairs an AI intake assistant with verified Operators so a messy idea becomes a clear, executable brief — then real, delivered work. Clients describe what they need in plain language; Operators deliver it and build a track record that speaks for itself.</p>
           <div class="trust-block">
@@ -1290,12 +1277,11 @@ window.SkillNestPages = (() => {
   const LEGAL_EFFECTIVE = "July 26, 2026";
 
   // Shell shared by the Terms and Privacy pages so both read like the rest of
-  // the site (section label, intro, "last updated") instead of a raw dump.
-  function legalPage({ label, title, intro, sections }) {
+  // the site (intro, "last updated") instead of a raw dump.
+  function legalPage({ title, intro, sections }) {
     return `
       <main>
         <section class="section page legal-page">
-          <div class="section-label">${label}</div>
           <h1>${title}</h1>
           <p class="section-kicker legal-intro">${intro}</p>
           <p class="legal-updated">Last updated: ${LEGAL_EFFECTIVE}</p>
@@ -1315,7 +1301,6 @@ window.SkillNestPages = (() => {
 
   function termsPage() {
     return legalPage({
-      label: "Legal",
       title: "Terms & Conditions.",
       intro: "These terms are the agreement between you and Hatch when you create an account, post a Hatch, or deliver work as an Operator. By using Hatch you accept them.",
       sections: [
@@ -1339,7 +1324,6 @@ window.SkillNestPages = (() => {
 
   function privacyPage() {
     return legalPage({
-      label: "Legal",
       title: "Privacy Policy.",
       intro: "This policy explains what information Hatch collects, how we use it, and the choices you have. We aim to collect only what we need to run the platform.",
       sections: [

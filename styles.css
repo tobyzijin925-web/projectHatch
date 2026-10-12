@@ -620,16 +620,6 @@ a {
 }
 
 .eyebrow,
-.section-label {
-  width: fit-content;
-  margin: 0 0 14px;
-  color: var(--accent-dark);
-  font-size: 0.78rem;
-  font-weight: 850;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
 .hero h1,
 .form-copy h1 {
   max-width: 920px;
@@ -725,15 +715,15 @@ html.dark-mode .typewriter-pill {
    audiences the AI-first model serves. */
 .why-section .section-subtitle {
   max-width: 720px;
-  margin: 16px auto 0;
+  margin: 14px 0 0;
   color: var(--muted);
   font-size: 1.08rem;
   line-height: 1.65;
 }
 
 .compare-card {
-  width: min(920px, 100%);
-  margin: 30px auto 0;
+  width: 100%;
+  margin: 8px 0 0;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
@@ -784,48 +774,77 @@ html.dark-mode .typewriter-pill {
 .audience-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  width: min(920px, 100%);
-  margin: 18px auto 0;
+  gap: 40px;
+  margin: 36px 0 0;
 }
 
-.messaging-feature-grid {
+.audience-card {
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.audience-card h3 {
+  margin: 0 0 8px;
+}
+
+.audience-card p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* Messaging: intro and actions on the left, the three specifics as a plain
+   list on the right. */
+.messaging-layout {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  width: min(980px, 100%);
-  margin: 18px auto 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: start;
 }
 
-.messaging-feature-grid .audience-card {
-  text-align: left;
+.messaging-intro h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.04;
+  letter-spacing: 0;
 }
 
 .messaging-actions {
   display: flex;
-  justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
-  margin: 28px auto 0;
+  margin-top: 24px;
 }
 
-.audience-card {
-  padding: 10px 26px 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--paper);
-  box-shadow: var(--shadow);
-  text-align: center;
+/* Overrides the global key/value dl styling (flex rows, right-aligned dd). */
+.messaging-points {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
 }
 
-.audience-card h3 {
-  margin: 0 0 10px;
+.messaging-points div {
+  display: block;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
 }
 
-.audience-card p {
+.messaging-points dt {
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.messaging-points dd {
   margin: 0;
   color: var(--muted);
-  line-height: 1.65;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: left;
 }
 
 .task-box,
@@ -1543,76 +1562,43 @@ button.chip:hover {
   letter-spacing: 0;
 }
 
-.centered-head {
-  justify-content: center;
-  text-align: center;
-}
-
-.centered-head .section-label {
-  margin-left: auto;
-  margin-right: auto;
-}
-
 .lifecycle-section {
   padding-top: 76px;
 }
 
-.lifecycle-timeline {
-  position: relative;
+.lifecycle-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 28px;
-}
-
-.lifecycle-timeline::before {
-  content: "";
-  position: absolute;
-  top: 62px;
-  left: 16%;
-  right: 16%;
-  height: 2px;
-  background: linear-gradient(90deg, rgba(24, 183, 122, 0.15), rgba(24, 183, 122, 0.55), rgba(24, 183, 122, 0.15));
-  transform-origin: left;
-  animation: hatchLine 1.4s ease both;
+  gap: 32px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .lifecycle-step {
   position: relative;
-  z-index: 1;
-  min-height: 260px;
-  padding: 24px;
-  border: 1px solid rgba(227, 222, 211, 0.95);
-  border-radius: 24px;
-  background:
-    linear-gradient(180deg, rgba(var(--paper-rgb), 0.94), rgba(var(--paper-rgb), 0.98));
-  box-shadow: var(--shadow);
-  text-align: center;
 }
 
-.stage-label {
-  display: inline-flex;
-  min-height: 28px;
-  align-items: center;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-dark);
-  font-size: 0.76rem;
-  font-weight: 900;
+/* Connector from each stage's marker to the next one. */
+.lifecycle-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 60px;
+  right: -20px;
+  height: 1px;
+  background: var(--line);
 }
 
-.stage-icon {
+.lifecycle-marker {
   display: grid;
   place-items: center;
-  width: 72px;
-  height: 72px;
-  margin: 18px auto 16px;
-  border: 1px solid rgba(24, 183, 122, 0.18);
-  border-radius: 22px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
   background: var(--surface);
-  box-shadow: 0 14px 34px rgba(16, 24, 40, 0.08);
-  font-size: 2rem;
+  font-size: 1.35rem;
 }
 
 .lifecycle-step h3,
@@ -1621,7 +1607,12 @@ button.chip:hover {
   font-size: 1.24rem;
 }
 
+.lifecycle-step h3 {
+  margin: 16px 0 6px;
+}
+
 .lifecycle-step p {
+  max-width: 34ch;
   margin: 0;
   color: var(--muted);
   line-height: 1.55;
@@ -1686,18 +1677,6 @@ button.chip:hover {
 
 .time-saved strong {
   font-size: 1.25rem;
-}
-
-@keyframes hatchLine {
-  from {
-    transform: scaleX(0);
-    opacity: 0.4;
-  }
-
-  to {
-    transform: scaleX(1);
-    opacity: 1;
-  }
 }
 
 .task-grid,
@@ -5620,8 +5599,7 @@ html.dark-mode .btn.secondary:hover {
   .brief-card-grid,
   .brief-editor-row,
   .brief-meta-grid,
-  .detail-grid,
-  .messaging-feature-grid {
+  .detail-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -5629,18 +5607,38 @@ html.dark-mode .btn.secondary:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .lifecycle-timeline {
+  .lifecycle-steps {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
-  .lifecycle-timeline::before {
-    top: 52px;
-    bottom: 52px;
-    left: 50%;
+  /* Stacked: marker on the left, connector running down to the next one. */
+  .lifecycle-step {
+    padding-left: 64px;
+  }
+
+  .lifecycle-marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .lifecycle-step h3 {
+    margin-top: 10px;
+  }
+
+  .lifecycle-step:not(:last-child)::after {
+    top: 54px;
+    bottom: -18px;
+    left: 23px;
     right: auto;
-    width: 2px;
+    width: 1px;
     height: auto;
-    transform-origin: top;
+  }
+
+  .messaging-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 }
 
@@ -5709,9 +5707,9 @@ html.dark-mode .btn.secondary:hover {
     grid-template-columns: 1fr;
   }
 
-  .audience-grid,
-  .messaging-feature-grid {
+  .audience-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .hero-typewriter {
