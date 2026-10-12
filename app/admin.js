@@ -110,7 +110,7 @@ Object.assign(window.SkillNestApp, (() => {
     if (status) status.textContent = "Saving…";
     const result = await backendFetch("/api/site-stats", { method: "POST", body: payload });
     if (!result?.ok || !result.stats) {
-      if (status) status.textContent = result?.error || "Couldn't save — is the server running and are you signed in as an admin?";
+      if (status) status.textContent = result?.error || "Couldn't save. Is the server running and are you signed in as an admin?";
       return;
     }
     localStorage.setItem("hatchSiteStats", JSON.stringify(result.stats));

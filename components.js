@@ -185,7 +185,7 @@ Object.assign(window.SkillNestComponents, (() => {
         <div class="footer-inner">
           <div>
             <strong>Hatch</strong>
-            <p>AI-powered Hatches for real business work.</p>
+            <p>Real business work, scoped with AI and delivered by verified Operators.</p>
           </div>
           <div class="footer-links">
             <button class="theme-switch" type="button" role="switch" onclick="SkillNestApp.toggleDarkMode()" aria-checked="${document.documentElement.classList.contains("dark-mode")}" aria-label="${document.documentElement.classList.contains("dark-mode") ? "Switch to light mode" : "Switch to dark mode"}">

@@ -282,8 +282,8 @@ Object.assign(window.SkillNestComponents, (() => {
     const editingControl = section.id === "suggestedLevel"
       ? `<select id="${inputId}">${["L1", "L2", "L3", "L4"].map((level) => `<option value="${level}"${value === level ? " selected" : ""}>${level}</option>`).join("")}</select>`
       : section.multiline
-        ? `<textarea id="${inputId}" rows="5" placeholder="No worries — tell me what you’d change.">${escapeHtml(value)}</textarea>`
-        : `<input id="${inputId}" type="text" value="${escapeHtml(value)}" placeholder="No worries — tell me what you’d change." />`;
+        ? `<textarea id="${inputId}" rows="5" placeholder="No worries. Tell me what you’d change.">${escapeHtml(value)}</textarea>`
+        : `<input id="${inputId}" type="text" value="${escapeHtml(value)}" placeholder="No worries. Tell me what you’d change." />`;
 
     return `
       <article class="focused-section-card">
@@ -634,7 +634,7 @@ Object.assign(window.SkillNestComponents, (() => {
             ${ready ? `<p class="review-ready-note">${escapeHtml(ASSISTANT_LABEL)} thinks this Hatch is ready. Look it over, then post it for Operators.</p>` : ""}
             <button class="btn primary full review-post-cta" type="button" ${ready ? "" : "disabled"} onclick="SkillNestApp.openHatchReview()">Review and Post</button>
           </div>
-          <p class="assistant-input-hint">Type freely — Hatch will organize it.</p>
+          <p class="assistant-input-hint">Type freely. Hatch will organize it.</p>
           <p class="inline-error" id="assistantInputError">Type a message before sending.</p>
         `}
       </section>

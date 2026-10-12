@@ -488,7 +488,7 @@ async function handleSignup(req, res) {
   claimAdminIfEligible(user);
   notify(user.id, {
     subject: "Welcome to Hatch 🐣",
-    body: "Thanks for being an early user. Post what you need done and Chickie will shape it into a clear brief — or claim an open Hatch to build your track record. Updates about your Hatches will arrive here in Messages.",
+    body: "Thanks for being an early user. Post what you need done and Chickie will shape it into a clear brief, or claim an open Hatch to build your track record. Updates about your Hatches will arrive here in Messages.",
   });
   sendJson(res, 201, { ok: true, token: createSession(user.id), account: accountPayload(user) });
 }
@@ -753,7 +753,7 @@ async function handleReview(req, res, id) {
         ? `Your work on "${result.hatch.title}" was approved`
         : `Changes requested on "${result.hatch.title}"`,
       body: approving
-        ? "The client approved your submission. This Hatch is now complete — nice work!"
+        ? "The client approved your submission. This Hatch is now complete. Nice work!"
         : `The client asked for changes${feedback ? `: ${feedback}` : "."}`,
       hatchId: id,
     });

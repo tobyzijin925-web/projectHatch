@@ -69,7 +69,7 @@ window.SkillNestPages = (() => {
         <main class="section page">
           <div class="hatch-review-empty">
             <h1>Nothing to review yet.</h1>
-            <p>Describe your Hatch first — once it’s shaped, you can review and post it here.</p>
+            <p>Describe your Hatch first. Once it’s shaped, you can review and post it here.</p>
             <a class="btn primary" href="#create-hatch" onclick="SkillNestApp.startNewHatch()">Start a Hatch</a>
           </div>
         </main>
@@ -116,7 +116,7 @@ window.SkillNestPages = (() => {
     // a sibling node instead.
     const options = [
       ["translate", "Translate into my language", "Machine-translated, original always one click away", 0],
-      ["original", "Show as written", "No translation — Hatches stay in their own language", 0],
+      ["original", "Show as written", "No translation. Hatches stay in their own language", 0],
       ["hide", "Hide them", "Only show Hatches already in my language", foreignCount],
     ];
 
@@ -140,7 +140,7 @@ window.SkillNestPages = (() => {
             </label>
           `).join("")}
         </div>
-        <p class="filter-note">Saved to your account — this matches your Language setting.</p>
+        <p class="filter-note">Saved to your account. This matches your Language setting.</p>
       </div>
     `;
   }
@@ -432,7 +432,7 @@ window.SkillNestPages = (() => {
     const { foreignHatches } = I18n.getPrefs();
 
     const handlingOptions = [
-      ["translate", "Translate them for me", "Recommended — you see every Hatch, in your language"],
+      ["translate", "Translate them for me", "Recommended: see every Hatch in your language"],
       ["original", "Show them as written", "You read each Hatch in its original language"],
       ["hide", "Hide them", "Only Hatches already in my language"],
     ];
@@ -659,11 +659,11 @@ window.SkillNestPages = (() => {
       <main class="section page">
         <div class="form-layout">
           <div class="form-copy">
-            <h1>Join as an Operator and start building.</h1>
-            <p>Set up the account you’ll hatch under — that’s it. You’re an Operator the moment you join.</p>
+            <h1>Join Hatch as an Operator.</h1>
+            <p>Set up the account you’ll hatch under. You’re an Operator the moment you join.</p>
             <div class="operator-info">
               <h2>Growth path</h2>
-              <p>L1 support Hatches -> L2 business Hatches -> L3 specialized Hatches -> L4 strategy later.</p>
+              <p>L1 support Hatches → L2 business Hatches → L3 specialized Hatches → L4 strategy (coming later).</p>
               <h2>What helps</h2>
               <p>Clear communication, reliable delivery, useful tools, and familiarity with a few categories.</p>
             </div>
@@ -696,7 +696,7 @@ window.SkillNestPages = (() => {
           // Surface the review state right in the row so the Operator sees their
           // work is with the client, and the client sees work is waiting.
           const reviewNote = awaitingReview
-            ? `<p class="mission-review-note reviewing">📮 Submitted — the client is reviewing your work.</p>`
+            ? `<p class="mission-review-note reviewing">📮 Submitted. The client is reviewing your work.</p>`
             : submissionPending
               ? `<p class="mission-review-note pending">📮 A submission is waiting for your review.</p>`
               : "";
@@ -849,7 +849,7 @@ window.SkillNestPages = (() => {
           <label class="stats-admin-switch">
             <input id="statAiDebug" type="checkbox" ${stats.aiDebug === true ? "checked" : ""} />
             <span class="stats-admin-switch-track" aria-hidden="true"></span>
-            <span class="stats-admin-switch-label">AI debugging mode — show the intake debug panel, fallback notices, and console logs (leave off for a clean MVP)</span>
+            <span class="stats-admin-switch-label">AI debugging mode: show the intake debug panel, fallback notices, and console logs (leave off for a clean MVP)</span>
           </label>
           <div class="stats-admin-preview-wrap">
             <span class="filter-heading">Live preview</span>
@@ -1051,7 +1051,7 @@ window.SkillNestPages = (() => {
           ${(state.messages || []).map((message) => C.messageBubble(message)).join("")}
         </div>
         ${isSystem
-          ? `<div class="thread-compose system-note">These are automatic updates from Hatch — replies aren't needed.</div>`
+          ? `<div class="thread-compose system-note">These are automatic updates from Hatch. Replies aren't needed.</div>`
           : `
             <form class="thread-compose" onsubmit="SkillNestApp.sendChatMessage(event)">
               <input id="chatComposeInput" type="text" placeholder="Write a message..." autocomplete="off" maxlength="5000" />
@@ -1074,7 +1074,7 @@ window.SkillNestPages = (() => {
 
     const handlingOptions = [
       ["translate", "Translate them into my language", "Hatch machine-translates the listing. The original is always one click away."],
-      ["original", "Show them as written", "No translation — you read every Hatch in its original language."],
+      ["original", "Show them as written", "No translation. You read every Hatch in its original language."],
       ["hide", "Hide them", "Only show Hatches already written in my language."],
     ];
 
@@ -1132,7 +1132,7 @@ window.SkillNestPages = (() => {
         <div class="settings-layout">
           <div class="form-copy">
             <h1>Account settings.</h1>
-            <p>Update how you appear across Hatch — your profile picture and display name.</p>
+            <p>Update how you appear across Hatch: your profile picture and display name.</p>
           </div>
           <div class="settings-column">
             <section class="profile-card settings-card">
@@ -1174,7 +1174,7 @@ window.SkillNestPages = (() => {
     return `
       <main>
         <section class="section page page-intro">
-          <h1>Post a Hatch. Incubate the work. Receive the Hatched solution.</h1>
+          <h1>How Hatch works</h1>
         </section>
       </main>
     `;
@@ -1194,17 +1194,17 @@ window.SkillNestPages = (() => {
 
     const howItWorksSteps = [
       ["1", "Describe the work", "Talk to Chickie, Hatch's AI intake assistant, in plain language. It asks only what's still unclear and shapes everything into a structured brief."],
-      ["2", "Review and post", "Check the brief, adjust anything that's off, and post it. Operators see the exact brief you approved — no re-explaining the project."],
+      ["2", "Review and post", "Check the brief, adjust anything that's off, and post it. Operators see the exact brief you approved, so you never re-explain the project."],
       ["3", "An Operator claims it", "A verified Operator matched to the work claims the Hatch and gets started."],
       ["4", "Submit and review", "The Operator submits their work. You review it, request changes if something's missing, or approve it as complete."],
       ["5", "Resolve issues if they come up", "Either side can open a dispute if something's not working out. A Hatch can also be cancelled by the client any time before it's claimed."],
     ];
 
     const faq = [
-      ["What exactly is a Hatch?", "One piece of business work — content, a website, a workflow, research — scoped into a brief an Operator can act on without back-and-forth."],
+      ["What exactly is a Hatch?", "One piece of business work (content, a website, a workflow, research) scoped into a brief an Operator can act on without back-and-forth."],
       ["Who are Operators?", "Verified people who deliver the work. They're leveled L1 through L4 by the complexity of Hatches they've actually completed, not by self-reported skills."],
       ["What if the work isn't right?", "Request changes before approving. If it still isn't resolved, either you or the Operator can open a dispute."],
-      ["Can I cancel a Hatch?", "Yes — the client who posted it can cancel any time before an Operator claims it."],
+      ["Can I cancel a Hatch?", "Yes. The client who posted it can cancel any time before an Operator claims it."],
       ["How is pricing set?", "You set a budget range when you post. The Hatch's level and expected timeline are part of what shapes a fair number."],
     ];
 
@@ -1212,7 +1212,7 @@ window.SkillNestPages = (() => {
       <main>
         <section class="section page trust-page">
           <h1>About Hatch.</h1>
-          <p class="section-kicker about-intro">Hatch pairs an AI intake assistant with verified Operators so a messy idea becomes a clear, executable brief — then real, delivered work. Clients describe what they need in plain language; Operators deliver it and build a track record that speaks for itself.</p>
+          <p class="section-kicker about-intro">Hatch pairs an AI intake assistant with verified Operators so a messy idea becomes a clear, executable brief, then into real, delivered work. Clients describe what they need in plain language; Operators deliver it and build a track record that speaks for itself.</p>
           <div class="trust-block">
             <div class="section-head">
               <div>
@@ -1227,7 +1227,7 @@ window.SkillNestPages = (() => {
           <div class="trust-block">
             <div class="section-head">
               <div>
-                <h2>Hatch Levels</h2>
+                <h2>Hatch levels</h2>
                 <p class="section-kicker">Hatches are grouped by complexity so Operators build up from simpler work.</p>
               </div>
             </div>
@@ -1238,7 +1238,7 @@ window.SkillNestPages = (() => {
           <div class="trust-block">
             <div class="section-head">
               <div>
-                <h2>Ranking Signals</h2>
+                <h2>Ranking signals</h2>
                 <p class="section-kicker">Profiles are ranked with delivery signals, not self-claimed expertise alone.</p>
               </div>
             </div>
@@ -1249,7 +1249,7 @@ window.SkillNestPages = (() => {
           <div class="trust-block">
             <div class="section-head">
               <div>
-                <h2>Operator Trust</h2>
+                <h2>Operator trust</h2>
                 <p class="section-kicker">Operator cards show Hatched work, ratings, on-time delivery, and category context.</p>
               </div>
             </div>

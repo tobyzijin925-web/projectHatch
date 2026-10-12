@@ -168,7 +168,7 @@ Object.assign(window.SkillNestApp, (() => {
     "a chatbot that answers my customers",
     "turning messy spreadsheets into a dashboard",
     "a logo and brand kit for my startup",
-    "your turn — type what you need below",
+    "your turn: type what you need below",
   ];
   let heroTypewriterTimer = null;
 
@@ -1353,7 +1353,7 @@ Object.assign(window.SkillNestApp, (() => {
     const advice = adviceForSection(brief, key);
     return {
       ...advice,
-      message: `No worries — I can recommend one. ${advice.message}`,
+      message: `No worries, I can recommend one. ${advice.message}`,
     };
   }
 
@@ -1720,8 +1720,8 @@ Object.assign(window.SkillNestApp, (() => {
     const nextText = nextQuestion?.prompt
       ? ` Next, ${nextQuestion.prompt.charAt(0).toLowerCase()}${nextQuestion.prompt.slice(1)}`
       : "";
-    if (sectionId === "suggestedBudget") return `That works — I’ll write the budget as ${valueText}.${nextText}`;
-    if (sectionId === "suggestedTimeline") return `That works — I’ll write the timeline as ${valueText}.${nextText}`;
+    if (sectionId === "suggestedBudget") return `That works. I’ll write the budget as ${valueText}.${nextText}`;
+    if (sectionId === "suggestedTimeline") return `That works. I’ll write the timeline as ${valueText}.${nextText}`;
     if (sectionId === "deliverables") return `That helps. I cleaned up the deliverables.${nextText}`;
     if (sectionId === "references") return `Got it. I’ve added the source material note.${nextText}`;
     if (sectionId === "constraints") return `Got it. I’ve added that as a constraint.${nextText}`;
@@ -2528,7 +2528,7 @@ Object.assign(window.SkillNestApp, (() => {
     const index = briefSectionIds().indexOf(sectionId);
     if (index >= 0) setActiveSectionIndex(index);
     editBriefField(sectionId);
-    saveSectionMessage(sectionId, "No worries — write this however you like. I’ll clean it up after.");
+    saveSectionMessage(sectionId, "No worries, write this however you like. I’ll clean it up after.");
   }
 
   function cancelBriefEdit() {
@@ -2542,7 +2542,7 @@ Object.assign(window.SkillNestApp, (() => {
     if (!brief?.ok) return;
     const normalized = normalizeUserAnswer(sectionId, value, brief);
     const nextBrief = updateBriefObject({ ...brief, updatedAt: new Date().toISOString() }, sectionId, normalized.value);
-    nextBrief.assistantMessage = "That helps — I cleaned it up a little below.";
+    nextBrief.assistantMessage = "That helps. I cleaned it up a little below.";
     const completed = new Set(completedSections());
     completed.add(sectionId);
     localStorage.setItem("hatchCompletedSections", JSON.stringify([...completed]));

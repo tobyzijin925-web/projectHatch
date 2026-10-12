@@ -181,7 +181,7 @@ Object.assign(window.SkillNestComponents, (() => {
               <span class="typewriter-prefix">I need help with</span>
               <span class="typewriter-pill"><span id="heroTypewriter"></span><span class="typewriter-caret" aria-hidden="true"></span></span>
             </button>
-            <p class="hero-subtitle">Tell us everything.<br />Don’t worry about making it perfect.<br />Just explain your situation naturally, as if you were talking to a colleague.<br />The more context you give us, the better we can understand your project. Hatch will organize everything for you.</p>
+            <p class="hero-subtitle">Explain it the way you’d tell a colleague. It doesn’t need to be perfect: Hatch turns it into a clear brief.</p>
           </div>
           ${taskComposer(draftText, files)}
         </div>

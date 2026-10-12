@@ -96,10 +96,10 @@ Object.assign(window.SkillNestComponents, (() => {
   }
 
   function levelReason(level, category) {
-    if (level === "L1") return "Recommended level: L1 — this is a simple support task with clear outputs and low setup risk.";
-    if (level === "L2") return `Recommended level: L2 — this requires practical ${String(category || "business").toLowerCase()} judgment and client-facing execution.`;
-    if (level === "L3") return "Recommended level: L3 — this involves setup, workflow logic, or stronger technical judgment.";
-    return "Recommended level: L4 — this would require advanced strategy or specialist oversight.";
+    if (level === "L1") return "Recommended level: L1. This is a simple support task with clear outputs and low setup risk.";
+    if (level === "L2") return `Recommended level: L2. This requires practical ${String(category || "business").toLowerCase()} judgment and client-facing execution.`;
+    if (level === "L3") return "Recommended level: L3. This involves setup, workflow logic, or stronger technical judgment.";
+    return "Recommended level: L4. This would require advanced strategy or specialist oversight.";
   }
 
   function clientContextForTask(task, category) {
@@ -235,11 +235,11 @@ Object.assign(window.SkillNestComponents, (() => {
           <textarea id="submissionMessage" rows="5" placeholder="Summarize the work, what's included, and anything the client should know." required></textarea>
         </label>
         <label class="field">
-          <span>Links <span class="muted-text small">(optional — one per line)</span></span>
+          <span>Links <span class="muted-text small">(optional, one per line)</span></span>
           <textarea id="submissionLinks" rows="2" placeholder="https://drive.google.com/...&#10;https://figma.com/..."></textarea>
         </label>
         <label class="field">
-          <span>Files <span class="muted-text small">(optional — up to 3 MB each)</span></span>
+          <span>Files <span class="muted-text small">(optional, up to 3 MB each)</span></span>
           <input type="file" multiple onchange="SkillNestApp.handleSubmissionFiles(event)" />
         </label>
         <div id="submissionAttachments">${submissionAttachmentList([])}</div>
@@ -293,12 +293,12 @@ Object.assign(window.SkillNestComponents, (() => {
           <p class="muted-text completion-note">This Hatch has been approved and is complete.</p>
         ` : `
           <label class="field">
-            <span>Feedback <span class="muted-text small">(optional — sent to the Operator)</span></span>
+            <span>Feedback <span class="muted-text small">(optional, sent to the Operator)</span></span>
             <textarea id="reviewFeedback" rows="3" placeholder="What looks good, or what needs changing?"></textarea>
           </label>
           <label class="review-publish-check">
             <input type="checkbox" id="reviewPublish" checked />
-            <span>Add to <strong>Verified Results</strong> — let people see this project and the delivered result. <span class="muted-text small">(only applies when you approve)</span></span>
+            <span>Add to <strong>Verified Results</strong> so people can see this project and the delivered result. <span class="muted-text small">(only applies when you approve)</span></span>
           </label>
           <div class="task-actions modal-actions">
             <button class="btn secondary full" type="button" onclick="SkillNestApp.reviewWork('${task.id}', 'reject')">Request changes</button>

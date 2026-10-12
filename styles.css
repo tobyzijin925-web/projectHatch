@@ -624,6 +624,7 @@ a {
 .form-copy h1 {
   max-width: 920px;
   margin: 0;
+  text-wrap: balance;
   font-size: clamp(3.7rem, 8vw, 7.4rem);
   line-height: 0.94;
   letter-spacing: 0;
@@ -639,6 +640,7 @@ a {
 .form-copy p {
   max-width: 760px;
   margin: 24px auto 0;
+  text-wrap: balance;
   color: var(--muted);
   font-size: 1.12rem;
   line-height: 1.7;
