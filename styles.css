@@ -1,15 +1,15 @@
 :root {
-  --bg: #f7f4ed;
-  --bg-rgb: 247, 244, 237;
-  --paper: #fffdf8;
-  --paper-rgb: 255, 253, 248;
+  --bg: #ffffff;
+  --bg-rgb: 255, 255, 255;
+  --paper: #ffffff;
+  --paper-rgb: 255, 255, 255;
   --surface: #ffffff;
   --surface-rgb: 255, 255, 255;
   --ink: #111827;
   --muted: #667085;
   --text-strong: #344054;
   --text-soft: #475467;
-  --line: #e3ded3;
+  --line: #e7e6e3;
   --navy: #101828;
   --accent: #18b77a;
   --accent-dark: #0d8e5b;
@@ -24,7 +24,7 @@
   --info: #3538cd;
   --info-soft: #eef4ff;
   --disabled-bg: #d0d5dd;
-  --badge-bg: #fffaf0;
+  --badge-bg: #f7f7f5;
   --neutral-pill-bg: #f2f4f7;
   --warning-bg: #fff4ed;
   --warning-text: #8a3f2c;
@@ -35,8 +35,11 @@
   --needs-detail-bg: #fff1ec;
   --needs-detail-text: #9a3f27;
   --tint-rgb: 16, 24, 40;
+  /* --shadow lifts things that float over the page (menus, popovers).
+     Cards sit on the page: a border plus at most a hairline shadow. */
   --shadow: 0 16px 38px rgba(16, 24, 40, 0.07);
-  --radius: 22px;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --radius: 14px;
   /* Spacing scale. Use these tokens for gap/padding/margin instead of ad-hoc
      pixel values so vertical and horizontal rhythm stays consistent by
      construction — a new component can only pick a step that already exists. */
@@ -49,7 +52,7 @@
   /* Radius scale. --radius stays as the legacy card alias (== --radius-lg). */
   --radius-sm: 12px;
   --radius-md: 16px;
-  --radius-lg: 22px;
+  --radius-lg: 14px;
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color-scheme: light;
 }
@@ -90,6 +93,7 @@ html.dark-mode {
   --needs-detail-text: #f0876a;
   --tint-rgb: 255, 255, 255;
   --shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
   color-scheme: dark;
 }
 
@@ -127,7 +131,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid rgba(227, 222, 211, 0.8);
+  border-bottom: 1px solid var(--line);
   background: rgba(var(--bg-rgb), 0.9);
   backdrop-filter: blur(16px);
 }
@@ -152,13 +156,13 @@ a {
   position: relative;
   z-index: 18;
   overflow: hidden;
-  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  background: var(--accent-dark);
   color: #fff;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .stats-banner.preview {
-  background: linear-gradient(90deg, #0b7d51, #12a06c);
+  background: #0b7d51;
 }
 
 .stats-banner-track {
@@ -597,9 +601,7 @@ a {
 
 .hero {
   border-bottom: 1px solid var(--line);
-  background:
-    radial-gradient(circle at 50% 8%, rgba(24, 183, 122, 0.11), transparent 32%),
-    linear-gradient(180deg, rgba(var(--paper-rgb), 0.96), rgba(var(--bg-rgb), 1));
+  background: var(--bg);
 }
 
 .hero-inner {
@@ -729,7 +731,7 @@ html.dark-mode .typewriter-pill {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
@@ -859,15 +861,17 @@ html.dark-mode .typewriter-pill {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
 }
 
+/* The description box is the page's one primary action, so it keeps a soft
+   lift where other cards sit flat. */
 .task-box {
   width: min(820px, 100%);
   padding: 20px;
-  border-radius: 32px;
+  border-radius: 20px;
   text-align: left;
-  box-shadow: 0 24px 70px rgba(16, 24, 40, 0.12);
+  box-shadow: 0 8px 28px rgba(16, 24, 40, 0.07);
 }
 
 .task-box label,
@@ -1633,15 +1637,9 @@ button.chip:hover {
 .hatched-card {
   padding: 20px;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius);
   background: var(--paper);
-  box-shadow: var(--shadow);
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
-
-.hatched-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 54px rgba(16, 24, 40, 0.11);
+  box-shadow: var(--shadow-card);
 }
 
 .hatched-card h3 {
@@ -2258,7 +2256,7 @@ button.chip:hover {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
   cursor: pointer;
   transition: transform 160ms ease, box-shadow 160ms ease;
 }
@@ -2622,7 +2620,7 @@ dd {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
 }
 
 .project-builder-layout {
@@ -4502,7 +4500,7 @@ dd {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
 }
 
 .account-note {
@@ -6113,7 +6111,7 @@ html.dark-mode .btn.secondary:hover {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--paper);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
 }
 
 .conversation-panel {
