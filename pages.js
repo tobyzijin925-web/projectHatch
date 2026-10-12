@@ -102,7 +102,7 @@ window.SkillNestPages = (() => {
   // sync. Counts are shown so it is obvious what hiding a language costs.
   function languageFilterMarkup(allTasks = []) {
     const I18n = window.HatchI18n;
-    if (!I18n) return "";
+    if (!I18n || !I18n.multilingual()) return "";
     const { contentLanguage, foreignHatches } = I18n.getPrefs();
     const counts = allTasks.reduce((acc, task) => {
       const code = I18n.taskLanguage(task);
@@ -427,7 +427,7 @@ window.SkillNestPages = (() => {
   // the site in, so the common case is "leave it alone and submit".
   function signupLanguageSection() {
     const I18n = window.HatchI18n;
-    if (!I18n) return "";
+    if (!I18n || !I18n.multilingual()) return "";
     const uiLang = I18n.getLang();
     const { foreignHatches } = I18n.getPrefs();
 
@@ -847,6 +847,11 @@ window.SkillNestPages = (() => {
             <span class="stats-admin-switch-label">Show a "Posted … ago" time on each browse card</span>
           </label>
           <label class="stats-admin-switch">
+            <input id="statChineseEnabled" type="checkbox" ${stats.chineseEnabled !== false ? "checked" : ""} />
+            <span class="stats-admin-switch-track" aria-hidden="true"></span>
+            <span class="stats-admin-switch-label">Chinese language: the 中文 option, language settings, and Chinese-language Hatches. Off makes the whole site English-only.</span>
+          </label>
+          <label class="stats-admin-switch">
             <input id="statAiDebug" type="checkbox" ${stats.aiDebug === true ? "checked" : ""} />
             <span class="stats-admin-switch-track" aria-hidden="true"></span>
             <span class="stats-admin-switch-label">AI debugging mode: show the intake debug panel, fallback notices, and console logs (leave off for a clean MVP)</span>
@@ -1068,7 +1073,7 @@ window.SkillNestPages = (() => {
   // they are not collapsed into one control.
   function languageSettingsCard() {
     const I18n = window.HatchI18n;
-    if (!I18n) return "";
+    if (!I18n || !I18n.multilingual()) return "";
     const uiLang = I18n.getLang();
     const { contentLanguage, foreignHatches } = I18n.getPrefs();
 

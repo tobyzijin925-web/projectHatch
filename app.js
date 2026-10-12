@@ -301,9 +301,16 @@ Object.assign(window.SkillNestApp, (() => {
 SkillNestApp.applyDarkModePreference();
 SkillNestApp.syncContentPrefsFromAccount();
 SkillNestApp.render();
-SkillNestApp.showLanguageGate();
+// The language gate depends on the admin's Chinese switch, which comes with
+// the site settings. Returning visitors have them cached; a first visit waits
+// for the fetch so an English-only site never flashes the gate.
+const hasCachedSiteSettings = localStorage.getItem("hatchSiteStats") !== null;
+if (hasCachedSiteSettings) SkillNestApp.showLanguageGate();
 // Pick up server-side account changes (role upgrades, admin flag) at boot.
 window.setTimeout(() => SkillNestApp.refreshBackendAccount(), 300);
-// Pull the latest banner stats from the backend (public, no auth needed).
-window.setTimeout(() => SkillNestApp.refreshSiteStats(), 300);
+// Pull the latest banner stats and site settings (public, no auth needed).
+window.setTimeout(async () => {
+  await SkillNestApp.refreshSiteStats();
+  if (!hasCachedSiteSettings) SkillNestApp.showLanguageGate();
+}, 300);
 window.testDeepSeekConnection = SkillNestApp.testDeepSeekConnection;

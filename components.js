@@ -151,7 +151,7 @@ Object.assign(window.SkillNestComponents, (() => {
   // always render in their own language rather than the active one.
   function languagePicker() {
     const I18n = window.HatchI18n;
-    if (!I18n) return "";
+    if (!I18n || !I18n.multilingual()) return "";
     const active = I18n.getLang();
     const options = I18n.languages()
       .map((lang) => `

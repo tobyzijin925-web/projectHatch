@@ -102,6 +102,7 @@ Object.assign(window.SkillNestApp, (() => {
   }
 
   function showLanguageGate() {
+    if (window.HatchI18n && !window.HatchI18n.multilingual()) return;
     let seen;
     try {
       seen = localStorage.getItem(LANGUAGE_GATE_SEEN_KEY) === "true";

@@ -32,6 +32,9 @@ Object.assign(window.SkillNestApp, (() => {
     // Admin-controlled: show AI debugging output (the debug panel + console
     // logs). Off by default so a plain visitor never sees intake internals.
     aiDebug: false,
+    // Admin-controlled: offer Chinese (UI language, translation, and
+    // Chinese-language Hatches). Off makes the site English-only.
+    chineseEnabled: true,
   };
 
   function getSiteStats() {
@@ -70,8 +73,10 @@ Object.assign(window.SkillNestApp, (() => {
     if (!data?.ok || !data.stats) return;
     const next = JSON.stringify(data.stats);
     if (next !== localStorage.getItem("hatchSiteStats")) {
+      const languageChanged = getSiteStats().chineseEnabled !== (data.stats.chineseEnabled !== false);
       localStorage.setItem("hatchSiteStats", next);
-      updateBannerInPlace();
+      if (languageChanged) window.SkillNestApp.render();
+      else updateBannerInPlace();
     }
   }
 
@@ -88,6 +93,7 @@ Object.assign(window.SkillNestApp, (() => {
       previewMode: Boolean(document.getElementById("statPreviewMode")?.checked),
       showCardAge: Boolean(document.getElementById("statShowCardAge")?.checked),
       aiDebug: Boolean(document.getElementById("statAiDebug")?.checked),
+      chineseEnabled: Boolean(document.getElementById("statChineseEnabled")?.checked),
     };
   }
 
@@ -113,7 +119,17 @@ Object.assign(window.SkillNestApp, (() => {
       if (status) status.textContent = result?.error || "Couldn't save. Is the server running and are you signed in as an admin?";
       return;
     }
+    const languageChanged = getSiteStats().chineseEnabled !== (result.stats.chineseEnabled !== false);
     localStorage.setItem("hatchSiteStats", JSON.stringify(result.stats));
+    if (languageChanged) {
+      // The language switch changes the whole page, not just the banner.
+      window.SkillNestApp.render();
+      const fresh = document.getElementById("statsSaveStatus");
+      if (fresh) fresh.textContent = result.stats.chineseEnabled === false
+        ? "Saved. The site is now English-only for everyone."
+        : "Saved. Chinese is available again.";
+      return;
+    }
     if (status) status.textContent = "Saved. The banner is updated for everyone.";
     updateBannerInPlace();
   }

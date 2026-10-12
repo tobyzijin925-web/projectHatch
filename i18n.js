@@ -554,8 +554,21 @@ window.HatchI18n = (() => {
     }
   }
 
+  // Admin site switch ("Chinese language" in the admin panel, stored with the
+  // site stats that app/admin.js caches in localStorage). When it's off the
+  // site is English-only: the interface is pinned to English and Hatches in
+  // other languages are hidden. Visitors' stored choices are left alone, so
+  // turning it back on restores whatever they had picked.
+  function multilingual() {
+    try {
+      return JSON.parse(localStorage.getItem("hatchSiteStats") || "{}").chineseEnabled !== false;
+    } catch {
+      return true;
+    }
+  }
+
   function getLang() {
-    return current;
+    return multilingual() ? current : DEFAULT_LANG;
   }
 
   function languages() {
@@ -580,14 +593,15 @@ window.HatchI18n = (() => {
   }
 
   function applyDocumentLang() {
-    document.documentElement.lang = current === "zh" ? "zh-CN" : "en";
-    document.documentElement.classList.toggle("lang-zh", current === "zh");
+    const lang = getLang();
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    document.documentElement.classList.toggle("lang-zh", lang === "zh");
   }
 
   // Translate a single string. Unknown strings come back unchanged so dynamic
   // user content is never mangled.
   function t(text) {
-    const dict = DICTIONARIES[current];
+    const dict = DICTIONARIES[getLang()];
     if (!dict) return text;
     return dict[text] ?? text;
   }
@@ -620,7 +634,7 @@ window.HatchI18n = (() => {
   // subtree; a no-op when the language is English.
   function apply(root = document.body) {
     applyDocumentLang();
-    if (current === DEFAULT_LANG || !root) return;
+    if (getLang() === DEFAULT_LANG || !root) return;
 
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
@@ -658,6 +672,12 @@ window.HatchI18n = (() => {
   }
 
   function getPrefs() {
+    if (!multilingual()) return { contentLanguage: DEFAULT_LANG, foreignHatches: "hide" };
+    return storedPrefs();
+  }
+
+  // The visitor's own choice, ignoring the admin switch.
+  function storedPrefs() {
     let stored = {};
     try {
       stored = JSON.parse(localStorage.getItem(PREFS_KEY)) || {};
@@ -676,7 +696,10 @@ window.HatchI18n = (() => {
   }
 
   function setPrefs(update = {}) {
-    const next = { ...getPrefs(), ...update };
+    // Skip undefined fields (e.g. a signup form whose language section is
+    // hidden) so they don't clobber the stored choice.
+    const defined = Object.fromEntries(Object.entries(update).filter(([, value]) => value !== undefined));
+    const next = { ...storedPrefs(), ...defined };
     if (!LANGUAGES.some((l) => l.code === next.contentLanguage)) next.contentLanguage = DEFAULT_LANG;
     if (!HANDLING.includes(next.foreignHatches)) next.foreignHatches = "translate";
     try {
@@ -712,6 +735,7 @@ window.HatchI18n = (() => {
 
   return {
     apply,
+    multilingual,
     getLang,
     setLang,
     languages,

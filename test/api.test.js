@@ -498,3 +498,27 @@ test("static server refuses dotfiles and the database directory", async () => {
   const page = await fetch(`${BASE}/`);
   assert.equal(page.status, 200);
 });
+
+test("site settings: Chinese language switch defaults on, admin-only, persists", async () => {
+  const initial = await api("GET", "/api/site-stats");
+  assert.equal(initial.body.stats.chineseEnabled, true);
+
+  const user = await signup();
+  const denied = await api("POST", "/api/site-stats", { token: user.token, body: { chineseEnabled: false } });
+  assert.equal(denied.status, 403);
+
+  // An earlier test may already have created the admin account.
+  const login = await api("POST", "/api/auth/login", { body: { usernameOrEmail: "admin@test.local", password: "hunter22" } });
+  const admin = login.body.ok ? login.body : await signup({ username: "admin_settings", email: "admin@test.local" });
+  const off = await api("POST", "/api/site-stats", { token: admin.token, body: { chineseEnabled: false } });
+  assert.equal(off.status, 200);
+  assert.equal(off.body.stats.chineseEnabled, false);
+  assert.equal((await api("GET", "/api/site-stats")).body.stats.chineseEnabled, false);
+
+  // Saving other settings without the field leaves it alone.
+  await api("POST", "/api/site-stats", { token: admin.token, body: { showCardAge: false } });
+  assert.equal((await api("GET", "/api/site-stats")).body.stats.chineseEnabled, false);
+
+  const on = await api("POST", "/api/site-stats", { token: admin.token, body: { chineseEnabled: true } });
+  assert.equal(on.body.stats.chineseEnabled, true);
+});
