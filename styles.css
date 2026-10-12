@@ -1733,9 +1733,34 @@ button.chip:hover {
   font-weight: 950;
 }
 
+/* Inline SVG icons from SkillNestComponents.icon(): sized to the text
+   they sit in, colored by it (except the two-tone chick). */
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+}
+
+.profile-menu-icon {
+  display: inline-flex;
+}
+
+.lifecycle-marker .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.system-avatar .icon {
+  width: 72%;
+  height: 72%;
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   min-height: 34px;
   padding: 0 12px;
   border-radius: 999px;

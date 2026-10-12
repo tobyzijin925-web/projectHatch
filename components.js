@@ -4,7 +4,7 @@ Object.assign(window.SkillNestComponents, (() => {
   // components/intake-wizard-ui.js, and components/detail-views.js, all
   // loaded just before this file.
   const {
-    escapeHtml, tag, avatarInitials, userAvatar, systemAvatar, statusInfo, statusBadge,
+    escapeHtml, tag, icon, avatarInitials, userAvatar, systemAvatar, statusInfo, statusBadge,
     field, selectField, textAreaField, choiceField, sentenceTitle, cleanSentence, normalizeTaskText,
     isLowQualityProjectInput, generateTaskBrief, isProjectReady, projectReadiness, understandingStatement,
     nextClarification, fallbackAssistantMessage, buildTaskBrief, taskBriefPreviewMarkup, suggestedObjective,
@@ -54,7 +54,7 @@ Object.assign(window.SkillNestComponents, (() => {
             <time>${escapeHtml(last ? formatMessageTime(last.createdAt) : "")}</time>
           </span>
           <span class="conversation-preview">${escapeHtml(preview)}</span>
-          ${conversation.hatchId ? `<span class="conversation-hatch-tag">🥚 ${escapeHtml(conversation.hatchTitle || "Removed Hatch")}</span>` : ""}
+          ${conversation.hatchId ? `<span class="conversation-hatch-tag">${icon("egg")} ${escapeHtml(conversation.hatchTitle || "Removed Hatch")}</span>` : ""}
         </span>
         ${unread ? `<span class="conversation-unread">${unread > 9 ? "9+" : unread}</span>` : ""}
       </button>
@@ -164,7 +164,7 @@ Object.assign(window.SkillNestComponents, (() => {
     return `
       <div class="language-picker">
         <button class="language-button" type="button" id="languageButton" aria-haspopup="menu" aria-expanded="false" onclick="SkillNestApp.toggleLanguageMenu(event)">
-          <span class="language-globe" aria-hidden="true">🌐</span>
+          <span class="language-globe">${icon("globe")}</span>
           <span>${escapeHtml(I18n.languageOf(active).native)}</span>
           <span class="language-caret" aria-hidden="true">▴</span>
         </button>
@@ -190,11 +190,11 @@ Object.assign(window.SkillNestComponents, (() => {
           <div class="footer-links">
             <button class="theme-switch" type="button" role="switch" onclick="SkillNestApp.toggleDarkMode()" aria-checked="${document.documentElement.classList.contains("dark-mode")}" aria-label="${document.documentElement.classList.contains("dark-mode") ? "Switch to light mode" : "Switch to dark mode"}">
               <span class="theme-switch-track" aria-hidden="true">
-                <span class="theme-switch-glyph sun">☀</span>
-                <span class="theme-switch-glyph moon">☾</span>
+                <span class="theme-switch-glyph sun">${icon("sun")}</span>
+                <span class="theme-switch-glyph moon">${icon("moon")}</span>
                 <span class="theme-switch-thumb">
-                  <span class="theme-switch-thumb-icon sun">☀</span>
-                  <span class="theme-switch-thumb-icon moon">☾</span>
+                  <span class="theme-switch-thumb-icon sun">${icon("sun")}</span>
+                  <span class="theme-switch-thumb-icon moon">${icon("moon")}</span>
                 </span>
               </span>
             </button>

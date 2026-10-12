@@ -696,9 +696,9 @@ window.SkillNestPages = (() => {
           // Surface the review state right in the row so the Operator sees their
           // work is with the client, and the client sees work is waiting.
           const reviewNote = awaitingReview
-            ? `<p class="mission-review-note reviewing">📮 Submitted. The client is reviewing your work.</p>`
+            ? `<p class="mission-review-note reviewing">Submitted. The client is reviewing your work.</p>`
             : submissionPending
-              ? `<p class="mission-review-note pending">📮 A submission is waiting for your review.</p>`
+              ? `<p class="mission-review-note pending">A submission is waiting for your review.</p>`
               : "";
           const displayStatus = status || item.level || "Open";
           // Backend hatches have a counterpart to talk to. Posted rows always
@@ -1040,7 +1040,7 @@ window.SkillNestPages = (() => {
           <div class="thread-header-copy">
             <strong>${C.escapeHtml(name)}</strong>
             ${conversation.hatchId
-              ? `<span>🥚 ${C.escapeHtml(conversation.hatchTitle || "Removed Hatch")}</span>`
+              ? `<span>${C.icon("egg")} ${C.escapeHtml(conversation.hatchTitle || "Removed Hatch")}</span>`
               : `<span>${isSystem ? "Updates from the Hatch platform" : `@${C.escapeHtml(conversation.participants?.[0]?.username || "")}`}</span>`}
           </div>
           <button class="btn ghost small thread-archive" type="button" onclick="SkillNestApp.archiveConversation(${Number(conversation.id)}, ${conversation.archived ? "false" : "true"})">

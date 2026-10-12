@@ -10,7 +10,7 @@
 window.SkillNestComponents = window.SkillNestComponents || {};
 Object.assign(window.SkillNestComponents, (() => {
   const { operators, clients, completedHatches, operatorProfiles } = window.SkillNestData;
-  const { escapeHtml, tag, userAvatar, statusBadge, statusInfo } = window.SkillNestComponents;
+  const { escapeHtml, tag, icon, userAvatar, statusBadge, statusInfo } = window.SkillNestComponents;
 
   function operatorForWork(work) {
     return operatorProfiles.find((profile) => profile.id === work.operatorId);
@@ -112,16 +112,16 @@ Object.assign(window.SkillNestComponents, (() => {
     if (state.translated) {
       return `
         <button class="task-language-badge translated" type="button" onclick="event.stopPropagation(); SkillNestApp.toggleTaskOriginal(event)">
-          <span aria-hidden="true">🌐</span>
+          ${icon("globe")}
           <span data-i18n-source="${escapeHtml(sourceName)}">Translated from ${escapeHtml(sourceName)}</span>
           <span class="task-language-toggle">View original</span>
         </button>
       `;
     }
     if (state.pending) {
-      return `<span class="task-language-badge pending"><span aria-hidden="true">🌐</span><span>Translating…</span></span>`;
+      return `<span class="task-language-badge pending">${icon("globe")}<span>Translating…</span></span>`;
     }
-    return `<span class="task-language-badge"><span aria-hidden="true">🌐</span><span>${escapeHtml(sourceName)}</span></span>`;
+    return `<span class="task-language-badge">${icon("globe")}<span>${escapeHtml(sourceName)}</span></span>`;
   }
 
   // Compact "time since" label for card footers ("just now", "3 hours ago",

@@ -6,7 +6,7 @@
 window.SkillNestComponents = window.SkillNestComponents || {};
 Object.assign(window.SkillNestComponents, (() => {
   const { hatchedWork } = window.SkillNestData;
-  const { escapeHtml, tag, userAvatar, statusBadge, generateTaskBrief, taskBriefPreviewMarkup } = window.SkillNestComponents;
+  const { escapeHtml, tag, icon, userAvatar, statusBadge, generateTaskBrief, taskBriefPreviewMarkup } = window.SkillNestComponents;
 
   function profileMenuMarkup(account) {
     const isDark = document.documentElement.classList.contains("dark-mode");
@@ -21,15 +21,15 @@ Object.assign(window.SkillNestComponents, (() => {
           </div>
         </div>
         <div class="profile-menu-divider"></div>
-        <a class="profile-menu-item" href="#profile" role="menuitem"><span aria-hidden="true">🥚</span> Your Hatches</a>
-        <a class="profile-menu-item" href="#messages" role="menuitem"><span aria-hidden="true">✉️</span> Messages</a>
-        <a class="profile-menu-item" href="#settings" role="menuitem"><span aria-hidden="true">⚙️</span> Manage account</a>
+        <a class="profile-menu-item" href="#profile" role="menuitem">${icon("egg")} Your Hatches</a>
+        <a class="profile-menu-item" href="#messages" role="menuitem">${icon("mail")} Messages</a>
+        <a class="profile-menu-item" href="#settings" role="menuitem">${icon("settings")} Manage account</a>
         <div class="profile-menu-divider"></div>
         <button class="profile-menu-item" type="button" role="menuitem" onclick="SkillNestApp.toggleDarkModeFromMenu(event)">
-          <span aria-hidden="true" data-appearance-icon>${isDark ? "☾" : "☀"}</span> <span data-appearance-label>Appearance: ${isDark ? "Dark" : "Light"}</span>
+          <span class="profile-menu-icon" data-appearance-icon>${icon(isDark ? "moon" : "sun")}</span> <span data-appearance-label>Appearance: ${isDark ? "Dark" : "Light"}</span>
         </button>
         <div class="profile-menu-divider"></div>
-        <button class="profile-menu-item" type="button" role="menuitem" onclick="SkillNestApp.logout()"><span aria-hidden="true">↪</span> Sign out</button>
+        <button class="profile-menu-item" type="button" role="menuitem" onclick="SkillNestApp.logout()">${icon("sign-out")} Sign out</button>
       </div>
     `;
   }
@@ -86,15 +86,15 @@ Object.assign(window.SkillNestComponents, (() => {
     const nf = (value) => `${Number(value || 0).toLocaleString()}+`;
     const preview = Boolean(stats.previewMode);
     const lead = preview
-      ? `📊 <strong>A preview of what our live dashboard will show as we grow</strong>`
-      : `🟢 <strong>Live on Hatch right now</strong>`;
+      ? `<strong>A preview of what our live dashboard will show as we grow</strong>`
+      : `<strong>Live on Hatch right now</strong>`;
     const items = [
       lead,
-      `🐣 <strong>${nf(stats.activeHatchers)}</strong> active Operators`,
-      `📋 <strong>${nf(stats.openHatches)}</strong> open Hatches`,
-      `🔍 <strong>${nf(stats.activeClients)}</strong> clients looking for Operators`,
-      `✅ <strong>${nf(stats.hatchesLastWeek)}</strong> Hatches completed this week`,
-      `👥 <strong>${nf(stats.people)}</strong> people in the Hatch community`,
+      `<strong>${nf(stats.activeHatchers)}</strong> active Operators`,
+      `<strong>${nf(stats.openHatches)}</strong> open Hatches`,
+      `<strong>${nf(stats.activeClients)}</strong> clients looking for Operators`,
+      `<strong>${nf(stats.hatchesLastWeek)}</strong> Hatches completed this week`,
+      `<strong>${nf(stats.people)}</strong> people in the Hatch community`,
     ];
     const group = items
       .map((item) => `<span class="stats-banner-item">${item}</span>`)
@@ -308,9 +308,9 @@ Object.assign(window.SkillNestComponents, (() => {
 
   function hatchLifecycleSection() {
     const stages = [
-      ["🥚", "New Hatch", "A business describes a problem in plain words. Chickie turns it into a brief Operators can act on."],
-      ["🛠", "Incubating", "A verified Operator claims the brief and does the work, with messages and files kept on the Hatch."],
-      ["🐣", "Hatched", "The Operator delivers. The business reviews the result and approves it, or asks for changes."],
+      ["egg", "New Hatch", "A business describes a problem in plain words. Chickie turns it into a brief Operators can act on."],
+      ["egg-crack", "Incubating", "A verified Operator claims the brief and does the work, with messages and files kept on the Hatch."],
+      ["chick", "Hatched", "The Operator delivers. The business reviews the result and approves it, or asks for changes."],
     ];
 
     return `
@@ -322,9 +322,9 @@ Object.assign(window.SkillNestComponents, (() => {
           </div>
         </div>
         <ol class="lifecycle-steps">
-          ${stages.map(([icon, title, text]) => `
+          ${stages.map(([iconName, title, text]) => `
             <li class="lifecycle-step">
-              <span class="lifecycle-marker" aria-hidden="true">${icon}</span>
+              <span class="lifecycle-marker">${icon(iconName)}</span>
               <h3>${title}</h3>
               <p>${text}</p>
             </li>

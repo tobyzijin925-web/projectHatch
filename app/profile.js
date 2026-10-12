@@ -50,7 +50,7 @@ Object.assign(window.SkillNestApp, (() => {
     const label = document.querySelector("[data-appearance-label]");
     if (label) label.textContent = `Appearance: ${isDark ? "Dark" : "Light"}`;
     const icon = document.querySelector("[data-appearance-icon]");
-    if (icon) icon.textContent = isDark ? "☾" : "☀";
+    if (icon) icon.innerHTML = window.SkillNestComponents.icon(isDark ? "moon" : "sun");
   }
 
   // ── Account settings ───────────────────────────────────────────────────────
